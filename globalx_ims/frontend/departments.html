@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Departments | GlobalX IMS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+   <div class="topbar d-flex align-items-center justify-content-between px-3">
+    
+    <img src="assets/logo.jpg" class="topbar-logo">
+
+    <!-- RIGHT SIDE GROUP -->
+    <div class="d-flex align-items-center gap-2">
+        
+        <div class="nav-user-role text-end">
+            <span id="navUserName" class="nav-username d-block"></span>
+            <span class="badge bg-danger text-uppercase" id="navRole"></span>
+        </div>
+
+        <button class="btn btn-outline-secondary d-md-none"
+                onclick="toggleSidebar()">
+            ☰
+        </button>
+
+    </div>
+</div>
+
+<div class="dashboard-wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <a href="dashboard.html" >Dashboard</a>
+    <a href="incidents.html" class="menu-incidents">Incidents</a>
+    <a href="reports.html" class="menu-reports">Reports</a>
+    <a href="users.html" class="menu-users">User Management</a>
+    <a href="#" class="active menu-dept">Departments</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4>Departments</h4>
+            <button class="btn btn-primary" onclick="openDeptModal()">+ Add Department</button>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Department Name</th>
+                        <th width="150">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="deptTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- chart -->
+<div class="card mt-3">
+  <div class="card-body">
+    <h6>Users by Department</h6>
+    <canvas id="deptChart" height="120"></canvas>
+  </div>
+</div>
+
+    </div>
+</div>
+
+
+
+<!-- MODAL -->
+<div class="modal fade" id="deptModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 id="deptModalTitle">Add Department</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <input type="hidden" id="deptId">
+
+        <div class="mb-2">
+            <label>Department Name</label>
+            <input type="text" id="deptNameInput" class="form-control">
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" onclick="saveDepartment()">Save</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- popup modal alert -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+
+    <div id="appToast" class="toast align-items-center text-bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMsg">
+                Success
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+
+</div>
+
+<!-- delete confirm popup -->
+<div class="modal fade" id="confirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">Confirm Action</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" id="confirmMessage">
+        Are you sure?
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-danger" id="confirmBtn">Yes, Delete</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/departments.js"></script>
+<script src="js/common.js"></script>
+<script src="js/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+    applySidebarRole();
+});
+</script>
+
+</body>
+</html>

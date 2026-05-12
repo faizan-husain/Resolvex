@@ -1,0 +1,20 @@
+
+Login Password for all -- test@123
+
+
+CREATE USER : 
+	name- Kohli
+	email- kohli@ims.com
+	password- ******
+
+
+
+CREATE INCIDENT : 
+	title - NJ lift down
+	description - Unable to move
+	date time - 2026-02-19 15:22:00
+	source - SYSTEM MONITORING
+	category - electronics
+	location - Surat
+	severity - HIGH
+	
